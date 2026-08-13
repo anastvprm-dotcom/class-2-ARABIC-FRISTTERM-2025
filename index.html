@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="ml" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لُعْبَةُ اللُّغَةِ الْعَرَبِيَّةِ - Class II</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #27ae60;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --border-color: #bdc3c7;
+        }
+
+        body {
+            font-family: 'Scheherazade New', 'Amiri', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+
+        header h1 { margin: 0 0 10px 0; font-size: 24px; }
+        header h2 { margin: 0; font-size: 18px; color: #f1c40f; }
+
+        .info-bar {
+            display: flex;
+            justify-content: space-between;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            font-weight: bold;
+        }
+
+        .activity-block {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            border-right: 6px solid var(--accent-color);
+        }
+
+        .activity-header {
+            border-bottom: 2px solid var(--bg-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .activity-header h3 {
+            margin: 0;
+            color: var(--primary-color);
+            font-size: 20px;
+        }
+
+        .score-badge {
+            background: #e8f8f5;
+            color: var(--accent-color);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        /* Activity 1 Color Palette */
+        .color-palette {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+            background: #eef2f5;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .color-swatch {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+
+        .color-swatch:hover, .color-swatch.active {
+            transform: scale(1.2);
+            border-color: #2c3e50;
+        }
+
+        .carriage {
+            cursor: pointer;
+            transition: fill 0.3s ease;
+        }
+
+        .checkbox-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+            font-size: 22px;
+            margin-top: 20px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #f8f9fa;
+            padding: 10px 25px;
+            border-radius: 10px;
+            border: 2px solid #e2e8f0;
+            width: 280px;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .custom-box {
+            width: 26px;
+            height: 26px;
+            border: 2px solid #34495e;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: white;
+            font-weight: bold;
+            font-size: 20px;
+            color: #27ae60;
+        }
+
+        .handwriting-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        canvas.draw-pad {
+            border: 2px dashed #95a5a6;
+            border-radius: 8px;
+            background-color: #fff8dc;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        .btn-clear {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .grid-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .grid-table th, .grid-table td {
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .letter-bank {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .letter-btn {
+            background: #3498db;
+            color: white;
+            font-size: 20px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            user-select: none;
+            cursor: grab;
+        }
+
+        .actions {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .btn-submit {
+            background-color: var(--accent-color);
+            color: white;
+            font-size: 22px;
+            padding: 12px 40px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(39, 174, 96, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-submit:hover { transform: scale(1.05); }
+
+        select {
+            font-size: 16px;
+            padding: 5px 10px;
+            border-radius: 6px;
+        }
+
+        /* Activity 2 Custom Styles */
+        .act2-words-bank {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            background-color: #eef2f7;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 2px dashed #b0bec5;
+        }
+
+        .act2-word-box {
+            background-color: #3498db;
+            color: white;
+            padding: 6px 14px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: grab;
+            user-select: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+
+        .act2-drop-zone {
+            width: 130px;
+            height: 45px;
+            border: 2px dashed #95a5a6;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #fafafa;
+            margin: 0 auto;
+        }
+
+        .act2-drop-zone.hovered {
+            background-color: #e8f8f5;
+            border-color: #2ecc71;
+        }
+
+        .dropdown-group {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        /* Activity 3 Specific Styles */
+        .act3-drop-box {
+            width: 38px;
+            height: 38px;
+            border: 2px dashed #7f8c8d;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            font-size: 20px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .act3-drop-box.filled {
+            border-style: solid;
+            border-color: #3498db;
+            background: #ebf5fb;
+        }
+        .act3-row {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            background: #fafafa;
+        }
+        .act3-boxes-group {
+            display: flex;
+            gap: 8px;
+            direction: rtl;
+        }
+        .act3-selects-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            direction: rtl;
+        }
+        .act3-result-word {
+            font-size: 24px;
+            font-weight: bold;
+            color: #27ae60;
+            margin-right: 10px;
+            display: none;
+        }
+
+        /* ACTIVITY 4 STYLES */
+        .act4-title-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .act4-mal-title {
+            font-size: 15px;
+            color: #7f8c8d;
+            font-family: sans-serif;
+            margin-top: 3px;
+        }
+        
+        .act4-phrase-bank {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            background: #eef9f5;
+            border: 2px dashed #27ae60;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .act4-drag-item {
+            background: #ffffff;
+            color: #2c3e50;
+            border: 2px solid #3498db;
+            border-radius: 20px;
+            padding: 8px 18px;
+            font-size: 19px;
+            font-weight: bold;
+            cursor: grab;
+            user-select: none;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+            transition: all 0.2s ease;
+        }
+        .act4-drag-item:hover {
+            transform: translateY(-2px);
+            background: #ebf5fb;
+        }
+        .act4-drag-item.selected {
+            border-color: #f39c12;
+            background-color: #fef9e7;
+        }
+        .act4-drag-item.used {
+            opacity: 0.3;
+            pointer-events: none;
+            cursor: default;
+        }
+
+        .act4-dialogue-area {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .act4-bubble-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+        }
+        .act4-bubble-row.person-a {
+            justify-content: flex-start;
+        }
+        .act4-bubble-row.person-b {
+            justify-content: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .act4-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+            flex-shrink: 0;
+        }
+        .person-a .act4-avatar { background: #ffeaa7; }
+        .person-b .act4-avatar { background: #74b9ff; }
+
+        .act4-bubble {
+            position: relative;
+            background: #ffffff;
+            border: 2px solid #dfe6e9;
+            border-radius: 18px;
+            padding: 12px 20px;
+            min-width: 220px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .person-a .act4-bubble {
+            border-top-right-radius: 4px;
+            background: #fffcf0;
+        }
+        .person-b .act4-bubble {
+            border-top-left-radius: 4px;
+            background: #f0f8ff;
+        }
+
+        .act4-drop-target {
+            min-width: 160px;
+            height: 42px;
+            border: 2px dashed #b2bec3;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #fafafa;
+            font-size: 19px;
+            font-weight: bold;
+            color: #2c3e50;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .act4-drop-target.hovered {
+            background-color: #e8f8f5;
+            border-color: #2ecc71;
+        }
+
+        .act4-drop-target.locked {
+            border: 3px solid #27ae60 !important;
+            background-color: #e8f8f5 !important;
+            color: #1e8449 !important;
+            box-shadow: 0 0 8px rgba(39, 174, 96, 0.3);
+            cursor: default;
+        }
+
+        .act4-drop-target.wrong-flash {
+            border-color: #e74c3c !important;
+            background-color: #fadbd8 !important;
+            animation: shake 0.4s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* Celebration Modal Shared */
+        .celebration-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .celebration-card {
+            background: white;
+            padding: 30px 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            animation: popUp 0.4s ease;
+        }
+        @keyframes popUp {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .celebration-card h2 {
+            color: #27ae60;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        .celebration-card p {
+            font-size: 18px;
+            color: #34495e;
+            margin-bottom: 20px;
+        }
+        .celebration-btn {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        /* ACTIVITY 5 STYLES */
+        .act5-part {
+            margin-bottom: 35px;
+            padding: 15px;
+            background: #fdfdfd;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+        }
+        .act5-part-title-wrapper {
+            margin-bottom: 15px;
+            border-bottom: 2px dashed #cbd5e0;
+            padding-bottom: 8px;
+        }
+        .act5-part-title-ar {
+            font-size: 20px;
+            color: #2c3e50;
+            margin: 0;
+            font-weight: bold;
+        }
+        .act5-part-title-ml {
+            font-size: 14px;
+            color: #718096;
+            font-family: sans-serif;
+            margin-top: 3px;
+        }
+
+        /* Act 5 Part 1: Grid Cards */
+        .act5p1-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .act5p1-card {
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+            transition: transform 0.2s;
+        }
+        .act5p1-card:hover {
+            transform: translateY(-3px);
+        }
+        .act5p1-img-box {
+            font-size: 55px;
+            margin-bottom: 12px;
+            user-select: none;
+        }
+        .act5p1-drop-target {
+            width: 100%;
+            min-height: 46px;
+            border: 2px dashed #a0aec0;
+            border-radius: 8px;
+            background: #f7fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: bold;
+            color: #2d3748;
+            padding: 4px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .act5p1-drop-target.hovered {
+            background-color: #e6fffa;
+            border-color: #319795;
+        }
+        .act5p1-drop-target.locked {
+            border: 3px solid #27ae60 !important;
+            background-color: #e8f8f5 !important;
+            color: #1e8449 !important;
+            box-shadow: 0 0 8px rgba(39, 174, 96, 0.3);
+            cursor: default;
+        }
+        .act5p1-drop-target.wrong-flash {
+            border-color: #e74c3c !important;
+            background-color: #fadbd8 !important;
+            animation: shake 0.4s ease;
+        }
+
+        .act5p1-phrase-bank {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            background: #edf2f7;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px dashed #cbd5e0;
+        }
+        .act5p1-drag-item {
+            background: #ffffff;
+            color: #2c3e50;
+            border: 2px solid #3182ce;
+            border-radius: 18px;
+            padding: 8px 16px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: grab;
+            user-select: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            transition: all 0.2s;
+        }
+        .act5p1-drag-item:hover {
+            background: #ebf8ff;
+            transform: translateY(-2px);
+        }
+        .act5p1-drag-item.selected {
+            border-color: #dd6b20;
+            background: #feebc8;
+        }
+        .act5p1-drag-item.used {
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        /* Act 5 Part 2: Questions & Images */
+        .act5p2-question-row {
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.03);
+        }
+        .act5p2-q-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2b6cb0;
+            margin-bottom: 15px;
+            text-align: center;
+            background: #ebf8ff;
+            padding: 8px;
+            border-radius: 8px;
+        }
+        .act5p2-options-container {
+            display: flex;
+            justify-content: space-around;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .act5p2-option-card {
+            background: #f7fafc;
+            border: 2px solid #cbd5e0;
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 200px;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+        .act5p2-option-card:hover {
+            border-color: #4299e1;
+            background: #ffffff;
+        }
+        .act5p2-img {
+            font-size: 55px;
+            margin-bottom: 10px;
+            user-select: none;
+        }
+        .act5p2-checkbox {
+            width: 32px;
+            height: 32px;
+            border: 2px solid #4a5568;
+            border-radius: 6px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+        .act5p2-option-card.correct-selected {
+            border: 3px solid #27ae60 !important;
+            background-color: #f0fff4 !important;
+        }
+        .act5p2-option-card.correct-selected .act5p2-checkbox {
+            background: #27ae60;
+            color: white;
+            border-color: #27ae60;
+        }
+        .act5p2-option-card.wrong-selected {
+            border: 3px solid #e74c3c !important;
+            background-color: #fff5f5 !important;
+        }
+        .act5p2-option-card.wrong-selected .act5p2-checkbox {
+            background: #e74c3c;
+            color: white;
+            border-color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>SAMAGRA SHIKSHA – KERALA</h1>
+        <h2>ഓൾ ടേം അസസ്‌മെന്റ് 2025 – 2026 | ക്ലാസ്: II - അറബിക്</h2>
+    </header>
+
+    <div class="info-bar">
+        <div>പേര്: <input type="text" placeholder="നിങ്ങളുടെ പേര് ഇവിടെ എഴുതുക" style="font-size: 16px; padding: 3px;"></div>
+        <div>ആകെ മാർക്ക്: <span id="total-score">0</span> / 25</div>
+    </div>
+
+    <!-- ==================== ACTIVITY I ==================== -->
+    <div class="activity-block" id="act1">
+        <div class="activity-header">
+            <h3>പ്രവർത്തനം 1: നിറം നൽകാം, ☑ അടയാളപ്പെടുത്താം, വാചകം എഴുതാം</h3>
+            <span class="score-badge">5 മാർക്ക്</span>
+        </div>
+        
+        <p>1. നിറം തിരഞ്ഞെടുത്ത് വാക്കുകൾക്ക് അനുയോജ്യമായി ട്രെയിൻ ബോഗിയിൽ നിറം നൽകുക:</p>
+        
+        <div class="color-palette">
+            <span>നിറം തിരഞ്ഞെടുക്കുക:</span>
+            <div class="color-swatch" style="background-color: #2ecc71;" onclick="selectColor('#2ecc71', 'green', this)" title="أَخْضَر"></div>
+            <div class="color-swatch" style="background-color: #e74c3c;" onclick="selectColor('#e74c3c', 'red', this)" title="أَحْمَر"></div>
+            <div class="color-swatch" style="background-color: #3498db;" onclick="selectColor('#3498db', 'blue', this)" title="أَزْرَق"></div>
+            <div class="color-swatch" style="background-color: #f1c40f;" onclick="selectColor('#f1c40f', 'yellow', this)" title="أَصْفَر"></div>
+            <div class="color-swatch" style="background-color: #9b59b6;" onclick="selectColor('#9b59b6', 'purple', this)" title="بَنَفْسَجِي"></div>
+        </div>
+
+        <div class="train-container" style="display: flex; justify-content: center; margin: 20px 0;">
+            <svg width="340" height="110" viewBox="0 0 340 110">
+                <rect x="10" y="30" width="70" height="50" fill="#7f8c8d" rx="5"/>
+                <rect x="20" y="10" width="20" height="20" fill="#34495e"/>
+                <circle cx="30" cy="85" r="10" fill="#333"/>
+                <circle cx="60" cy="85" r="10" fill="#333"/>
+
+                <rect id="carriage1" class="carriage" x="90" y="40" width="70" height="40" fill="#bdc3c7" stroke="#7f8c8d" stroke-width="2" rx="5" onclick="colorCarriage('carriage1', 1)"/>
+                <text x="125" y="65" fill="#2c3e50" font-size="16" font-weight="bold" text-anchor="middle" pointer-events="none">أَخْضَرُ</text>
+                <circle cx="105" cy="85" r="8" fill="#333"/>
+                <circle cx="145" cy="85" r="8" fill="#333"/>
+
+                <rect id="carriage2" class="carriage" x="175" y="40" width="70" height="40" fill="#bdc3c7" stroke="#7f8c8d" stroke-width="2" rx="5" onclick="colorCarriage('carriage2', 2)"/>
+                <text x="210" y="65" fill="#2c3e50" font-size="16" font-weight="bold" text-anchor="middle" pointer-events="none">أَحْمَرُ</text>
+                <circle cx="190" cy="85" r="8" fill="#333"/>
+                <circle cx="230" cy="85" r="8" fill="#333"/>
+
+                <rect id="carriage3" class="carriage" x="260" y="40" width="70" height="40" fill="#bdc3c7" stroke="#7f8c8d" stroke-width="2" rx="5" onclick="colorCarriage('carriage3', 3)"/>
+                <text x="295" y="65" fill="#2c3e50" font-size="16" font-weight="bold" text-anchor="middle" pointer-events="none">أَزْرَقُ</text>
+                <circle cx="275" cy="85" r="8" fill="#333"/>
+                <circle cx="315" cy="85" r="8" fill="#333"/>
+            </svg>
+        </div>
+
+        <p>2. ശരിയായ വാചകത്തിന് നേരെ ☑ അടയാളപ്പെടുത്തുക:</p>
+        <div class="checkbox-options">
+            <div class="checkbox-item" onclick="toggleCheck('chk1')">
+                <span>هٰذَا قِطَارٌ</span>
+                <div class="custom-box" id="chk1"></div>
+            </div>
+            <div class="checkbox-item" onclick="toggleCheck('chk2')">
+                <span>هٰذِهِ قِطَارٌ</span>
+                <div class="custom-box" id="chk2"></div>
+            </div>
+        </div>
+
+        <div style="margin-top: 25px; text-align: center;">
+            <p>3. കൈയ്യെഴുത്ത് പരിശീലനം (ശരിയായ വാചകം ഇവിടെ എഴുതുക):</p>
+            <div class="handwriting-container">
+                <canvas id="hw-act1" class="draw-pad" width="400" height="100"></canvas>
+                <button class="btn-clear" onclick="clearCanvas('hw-act1')">മായ്ക്കുക (Clear)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ACTIVITY II ==================== -->
+    <div class="activity-block" id="act2">
+        <div class="activity-header">
+            <h3>പ്രവർത്തനം 2: വാക്ക് ഡ്രാഗ് ചെയ്ത് അനുയോജ്യമായ വാചകം തിരഞ്ഞെടുക്കാം</h3>
+            <span class="score-badge">5 മാർക്ക്</span>
+        </div>
+
+        <div class="act2-words-bank" id="wordsBank2">
+            <div class="act2-word-box" draggable="true" id="act2_w1" data-word="فِيلٌ">فِيلٌ</div>
+            <div class="act2-word-box" draggable="true" id="act2_w2" data-word="عُصْفُورٌ">عُصْفُورٌ</div>
+            <div class="act2-word-box" draggable="true" id="act2_w3" data-word="قِرْدٌ">قِرْدٌ</div>
+            <div class="act2-word-box" draggable="true" id="act2_w4" data-word="طَاوُوس">طَاوُوس</div>
+            <div class="act2-word-box" draggable="true" id="act2_w5" data-word="فَرَاشَةٌ">فَرَاشَةٌ</div>
+            <div class="act2-word-box" draggable="true" id="act2_w6" data-word="بَطَّةٌ">بَطَّةٌ</div>
+            <div class="act2-word-box" draggable="true" id="act2_w7" data-word="دُودَةٌ">دُودَةٌ</div>
+        </div>
+
+        <table class="grid-table">
+            <thead>
+                <tr>
+                    <th>ചിത്രം</th>
+                    <th>യോജിച്ച വാക്ക് പിടിച്ച് ഇടുക</th>
+                    <th>ചൂണ്ടിക്കാണിക്കുന്ന വാക്കും വാക്കും തിരഞ്ഞെടുക്കുക</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-correct-word="بَطَّةٌ" data-correct-demo="هَذِه" data-correct-noun="بَطَّةٌ">
+                    <td style="font-size: 32px;">🦆</td>
+                    <td><div class="act2-drop-zone" ondrop="dropAct2(event)" ondragover="allowDropAct2(event)" ondragleave="dragLeaveAct2(event)"></div></td>
+                    <td>
+                        <div class="dropdown-group">
+                            <select class="act2-demo-select"><option value="">-- തിരഞ്ഞെടുക്കുക --</option><option value="هَذَا">هَذَا</option><option value="هَذِه">هَذِه</option></select>
+                            <select class="act2-noun-select"><option value="">-- തിരഞ്ഞെടുക്കുക --</option><option value="فِيلٌ">فِيلٌ</option><option value="عُصْفُورٌ">عُصْفُورٌ</option><option value="قِرْدٌ">قِرْدٌ</option><option value="طَاوُوس">طَاوُوس</option><option value="فَرَاشَةٌ">فَرَاشَةٌ</option><option value="بَطَّةٌ">بَطَّةٌ</option><option value="دُودَةٌ">دُودَةٌ</option></select>
+                        </div>
+                    </td>
+                </tr>
+                <tr data-correct-word="طَاوُوس" data-correct-demo="هَذَا" data-correct-noun="طَاوُوس">
+                    <td style="font-size: 32px;">🦚</td>
+                    <td><div class="act2-drop-zone" ondrop="dropAct2(event)" ondragover="allowDropAct2(event)" ondragleave="dragLeaveAct2(event)"></div></td>
+                    <td>
+                        <div class="dropdown-group">
+                            <select class="act2-demo-select"><option value="">-- തിരഞ്ഞെടുക്കുക --</option><option value="هَذَا">هَذَا</option><option value="هَذِه">هَذِه</option></select>
+                            <select class="act2-noun-select"><option value="">-- തിരഞ്ഞെടുക്കുക --</option><option value="فِيلٌ">فِيلٌ</option><option value="عُصْفُورٌ">عُصْفُورٌ</option><option value="قِرْدٌ">قِرْدٌ</option><option value="طَاوُوس">طَاوُوس</option><option value="فَرَاشَةٌ">فَرَاشَةٌ</option><option value="بَطَّةٌ">بَطَّةٌ</option><option value="دُودَةٌ">دُودَةٌ</option></select>
+                        </div>
+                    </td>
+                </tr>
+                <tr data-correct-word="عُصْفُورٌ" data-correct-demo="هَذَا" data-correct-noun="عُصْفُورٌ">
+                    <td style="font-size: 32px;">🐦</td>
+                    <td><div class="act2-drop-zone" ondrop="dropAct2(event)" ondragover="allowDropAct2(event)" ondragleave="dragLeaveAct2(event)"></div></td>
+                    <td>
+                        <div class="dropdown-group">
+                            <select class="act2-demo-select"><option value="">-- തിരഞ്ഞെടുക്കുക --</option><option value="هَذَا">هَذَا</option><option value="هَذِه">هَذِه</option></select>
+                            <select class="act2-noun-select"><option value="">-- തിരഞ്ഞെടുക്കുക --</option><option value="فِيلٌ">فِيلٌ</option><option value="عُصْفُورٌ">عُصْفُورٌ</option><option value="قِرْدٌ">قِرْدٌ</option><option value="طَاوُوس">طَاوُوس</option><option value="فَرَاشَةٌ">فَرَاشَةٌ</option><option value="بَطَّةٌ">بَطَّةٌ</option><option value="دُودَةٌ">دُودَةٌ</option></select>
+                        </div>
+                    </td>
+                </tr>
+                <tr data-correct-word="فِيلٌ" data-correct-demo="هَذَا" data-correct-noun="فِيلٌ">
+                    <td style="font-size: 32px;">🐘</td>
+                    <td><div class="act2-drop-zone" ondrop="dropAct2(event)" ondragover="allowDropAct2(event)" ondragleave="dragLeaveAct2(event)"></div></td>
+                    <td>
+                        <div class="dropdown-group">
+                            <select class="act2-demo-select"><option value="">-- തിരഞ്ഞെടുക്കുക --</option><option value="هَذَا">هَذَا</option><option value="هَذِه">هَذِه</option></select>
+                            <select class="act2-noun-select"><option value="">-- തിരഞ്ഞെടുക്കുക --</option><option value="فِيلٌ">فِيلٌ</option><option value="عُصْفُورٌ">عُصْفُورٌ</option><option value="قِرْدٌ">قِرْدٌ</option><option value="طَاوُوس">طَاوُوس</option><option value="فَرَاشَةٌ">فَرَاشَةٌ</option><option value="بَطَّةٌ">بَطَّةٌ</option><option value="دُودَةٌ">دُودَةٌ</option></select>
+                        </div>
+                    </td>
+                </tr>
+                <tr data-correct-word="دُودَةٌ" data-correct-demo="هَذِه" data-correct-noun="دُودَةٌ">
+                    <td style="font-size: 32px;">🐛</td>
+                    <td><div class="act2-drop-zone" ondrop="dropAct2(event)" ondragover="allowDropAct2(event)" ondragleave="dragLeaveAct2(event)"></div></td>
+                    <td>
+                        <div class="dropdown-group">
+                            <select class="act2-demo-select"><option value="">-- തിരഞ്ഞെടുക്കുക --</option><option value="هَذَا">هَذَا</option><option value="هَذِه">هَذِه</option></select>
+                            <select class="act2-noun-select"><option value="">-- തിരഞ്ഞെടുക്കുക --</option><option value="فِيلٌ">فِيلٌ</option><option value="عُصْفُورٌ">عُصْفُورٌ</option><option value="قِرْدٌ">قِرْدٌ</option><option value="طَاوُوس">طَاوُوس</option><option value="فَرَاشَةٌ">فَرَاشَةٌ</option><option value="بَطَّةٌ">بَطَّةٌ</option><option value="دُودَةٌ">دُودَةٌ</option></select>
+                        </div>
+                    </td>
+                </tr>
+                <tr data-correct-word="فَرَاشَةٌ" data-correct-demo="هَذِه" data-correct-noun="فَرَاشَةٌ">
+                    <td style="font-size: 32px;">🦋</td>
+                    <td><div class="act2-drop-zone" ondrop="dropAct2(event)" ondragover="allowDropAct2(event)" ondragleave="dragLeaveAct2(event)"></div></td>
+                    <td>
+                        <div class="dropdown-group">
+                            <select class="act2-demo-select"><option value="">-- തിരഞ്ഞെടുക്കുക --</option><option value="هَذَا">هَذَا</option><option value="هَذِه">هَذِه</option></select>
+                            <select class="act2-noun-select"><option value="">-- തിരഞ്ഞെടുക്കുക --</option><option value="فِيلٌ">فِيلٌ</option><option value="عُصْفُورٌ">عُصْفُورٌ</option><option value="قِرْدٌ">قِرْدٌ</option><option value="طَاوُوس">طَاوُوس</option><option value="فَرَاشَةٌ">فَرَاشَةٌ</option><option value="بَطَّةٌ">بَطَّةٌ</option><option value="دُودَةٌ">دُودَةٌ</option></select>
+                        </div>
+                    </td>
+                </tr>
+                <tr data-correct-word="قِرْدٌ" data-correct-demo="هَذَا" data-correct-noun="قِرْدٌ">
+                    <td style="font-size: 32px;">🐒</td>
+                    <td><div class="act2-drop-zone" ondrop="dropAct2(event)" ondragover="allowDropAct2(event)" ondragleave="dragLeaveAct2(event)"></div></td>
+                    <td>
+                        <div class="dropdown-group">
+                            <select class="act2-demo-select"><option value="">-- തിരഞ്ഞെടുക്കുക --</option><option value="هَذَا">هَذَا</option><option value="هَذِه">هَذِه</option></select>
+                            <select class="act2-noun-select"><option value="">-- തിരഞ്ഞെടുക്കുക --</option><option value="فِيلٌ">فِيلٌ</option><option value="عُصْفُورٌ">عُصْفُورٌ</option><option value="قِرْدٌ">قِرْدٌ</option><option value="طَاوُوس">طَاوُوس</option><option value="فَرَاشَةٌ">فَرَاشَةٌ</option><option value="بَطَّةٌ">بَطَّةٌ</option><option value="دُودَةٌ">دُودَةٌ</option></select>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ==================== ACTIVITY III ==================== -->
+    <div class="activity-block" id="act3">
+        <div class="activity-header">
+            <h3>പ്രവർത്തനം 3: അക്ഷരങ്ങൾ തിരഞ്ഞെടുത്ത് വാക്ക് എഴുതാം</h3>
+            <span class="score-badge">5 മാർക്ക്</span>
+        </div>
+
+        <div class="letter-bank" id="act3-letter-bank">
+            <span class="letter-btn" draggable="true" data-char="ش">ش</span>
+            <span class="letter-btn" draggable="true" data-char="ط">ط</span>
+            <span class="letter-btn" draggable="true" data-char="ق">ق</span>
+            <span class="letter-btn" draggable="true" data-char="ا">ا</span>
+            <span class="letter-btn" draggable="true" data-char="ر">ر</span>
+            <span class="letter-btn" draggable="true" data-char="ة">ة</span>
+            <span class="letter-btn" draggable="true" data-char="د">د</span>
+            <span class="letter-btn" draggable="true" data-char="ك">ك</span>
+            <span class="letter-btn" draggable="true" data-char="و">و</span>
+            <span class="letter-btn" draggable="true" data-char="ل">ل</span>
+            <span class="letter-btn" draggable="true" data-char="م">م</span>
+            <span class="letter-btn" draggable="true" data-char="ع">ع</span>
+            <span class="letter-btn" draggable="true" data-char="ض">ض</span>
+            <span class="letter-btn" draggable="true" data-char="ف">ف</span>
+        </div>
+
+        <p style="text-align: center; font-weight: bold; font-size: 20px; color: #2c3e50;">നീ ആരാണ്? (مَنْ أَنْتَ؟ / مَنْ أَنْتِ؟)</p>
+
+        <div class="act3-row" id="act3-row-1">
+            <div style="font-size: 45px;">🦋</div>
+            <div class="act3-boxes-group">
+                <div class="act3-drop-box" ondrop="dropAct3(event, 'ف')" ondragover="allowDropAct2(event)" ondragleave="dragLeaveAct2(event)"></div>
+                <div class="act3-drop-box filled">ر</div>
+                <div class="act3-drop-box" ondrop="dropAct3(event, 'ا')" ondragover="allowDropAct2(event)" ondragleave="dragLeaveAct2(event)"></div>
+                <div class="act3-drop-box" ondrop="dropAct3(event, 'ش')" ondragover="allowDropAct2(event)" ondragleave="dragLeaveAct2(event)"></div>
+                <div class="act3-drop-box" ondrop="dropAct3(event, 'ة')" ondragover="allowDropAct2(event)" ondragleave="dragLeaveAct2(event)"></div>
+            </div>
+            <div class="act3-selects-group">
+                <span style="font-weight: bold; font-size: 20px;">أَنَا</span>
+                <select id="act3_1_1" onchange="checkAct3Row1()"><option value="">--തിരഞ്ഞെടുക്കുക--</option><option value="فَ">فَ</option><option value="فـَ">فـَ</option><option value="ـفـَ">ـفـَ</option><option value="ـفَ">ـفَ</option></select>
+                <select id="act3_1_2" onchange="checkAct3Row1()"><option value="">--തിരഞ്ഞെടുക്കുക--</option><option value="رَ">رَ</option><option value="ـرَ">ـرَ</option></select>
+                <select id="act3_1_3" onchange="checkAct3Row1()"><option value="">--തിരഞ്ഞെടുക്കുക--</option><option value="ا">ا</option></select>
+                <select id="act3_1_4" onchange="checkAct3Row1()"><option value="">--തിരഞ്ഞെടുക്കുക--</option><option value="شَ">شَ</option><option value="شـَ">شـَ</option><option value="ـشـَ">ـشـَ</option><option value="ـشَ">ـشَ</option></select>
+                <select id="act3_1_5" onchange="checkAct3Row1()"><option value="">--തിരഞ്ഞെടുക്കുക--</option><option value="ت">ت</option><option value="ة">ة</option></select>
+                <span class="act3-result-word" id="act3-res-1">فَرَاشَةٌ</span>
+            </div>
+        </div>
+
+        <div class="act3-row" id="act3-row-2">
+            <div style="font-size: 45px;">🦩</div>
+            <div class="act3-boxes-group">
+                <div class="act3-drop-box" ondrop="dropAct3(event, 'ل')" ondragover="allowDropAct2(event)" ondragleave="dragLeaveAct2(event)"></div>
+                <div class="act3-drop-box" ondrop="dropAct3(event, 'ق')" ondragover="allowDropAct2(event)" ondragleave="dragLeaveAct2(event)"></div>
+                <div class="act3-drop-box filled">ل</div>
+                <div class="act3-drop-box" ondrop="dropAct3(event, 'ق')" ondragover="allowDropAct2(event)" ondragleave="dragLeaveAct2(event)"></div>
+            </div>
+            <div class="act3-selects-group">
+                <span style="font-weight: bold; font-size: 20px;">أَنَا</span>
+                <select id="act3_2_1" onchange="checkAct3Row2()"><option value="">--തിരഞ്ഞെടുക്കുക--</option><option value="لَ">لَ</option><option value="لـَ">لـَ</option><option value="ـلـَ">ـلـَ</option><option value="ـلَ">ـلَ</option></select>
+                <select id="act3_2_2" onchange="checkAct3Row2()"><option value="">--തിരഞ്ഞെടുക്കുക--</option><option value="قْ">قْ</option><option value="قـْ">قـْ</option><option value="ـقـْ">ـقـْ</option><option value="ـقْ">ـقْ</option></select>
+                <select id="act3_2_3" onchange="checkAct3Row2()"><option value="">--തിരഞ്ഞെടുക്കുക--</option><option value="لَ">لَ</option><option value="لـَ">لـَ</option><option value="ـلـَ">ـلـَ</option><option value="ـلَ">ـلَ</option></select>
+                <select id="act3_2_4" onchange="checkAct3Row2()"><option value="">--തിരഞ്ഞെടുക്കുക--</option><option value="ق">ق</option><option value="قـ">قـ</option><option value="ـقـ">ـقـ</option><option value="ـق">ـق</option></select>
+                <span class="act3-result-word" id="act3-res-2">لَقْلَقٌ</span>
+            </div>
+        </div>
+
+        <div class="act3-row" id="act3-row-3">
+            <div style="font-size: 45px;">🐸</div>
+            <div class="act3-boxes-group">
+                <div class="act3-drop-box" ondrop="dropAct3(event, 'ض')" ondragover="allowDropAct2(event)" ondragleave="dragLeaveAct2(event)"></div>
+                <div class="act3-drop-box" ondrop="dropAct3(event, 'ف')" ondragover="allowDropAct2(event)" ondragleave="dragLeaveAct2(event)"></div>
+                <div class="act3-drop-box" ondrop="dropAct3(event, 'د')" ondragover="allowDropAct2(event)" ondragleave="dragLeaveAct2(event)"></div>
+                <div class="act3-drop-box filled">ع</div>
+            </div>
+            <div class="act3-selects-group">
+                <span style="font-weight: bold; font-size: 20px;">أَنَا</span>
+                <select id="act3_3_1" onchange="checkAct3Row3()"><option value="">--തിരഞ്ഞെടുക്കുക--</option><option value="ضَ">ضَ</option><option value="ضـَ">ضـَ</option><option value="ـضـَ">ـضـَ</option><option value="ـضَ">ـضَ</option></select>
+                <select id="act3_3_2" onchange="checkAct3Row3()"><option value="">--തിരഞ്ഞെടുക്കുക--</option><option value="فْ">فْ</option><option value="فـْ">فـْ</option><option value="ـفـْ">ـفـْ</option><option value="ـفْ">ـفْ</option></select>
+                <select id="act3_3_3" onchange="checkAct3Row3()"><option value="">--തിരഞ്ഞെടുക്കുക--</option><option value="دَ">دَ</option><option value="ـدَ">ـدَ</option></select>
+                <select id="act3_3_4" onchange="checkAct3Row3()"><option value="">--തിരഞ്ഞെടുക്കുക--</option><option value="ع">ع</option><option value="عـ">عـ</option><option value="ـعـ">ـعـ</option><option value="ـع">ـع</option></select>
+                <span class="act3-result-word" id="act3-res-3">ضَفْدَعٌ</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ACTIVITY IV ==================== -->
+    <div class="activity-block" id="act4">
+        <div class="activity-header">
+            <div class="act4-title-container">
+                <h3>പ്രവർത്തനം 4: സംഭാഷണം പൂർത്തിയാക്കാം</h3>
+                <span class="act4-mal-title">സംഭാഷണം പൂർത്തിയാക്കാം (ശരിയായ സ്ഥാനത്തേക്ക് ഡ്രാഗ് ചെയ്ത് ഇടുക)</span>
+            </div>
+            <span class="score-badge">5 മാർക്ക്</span>
+        </div>
+
+        <p style="text-align: center; color: #555; margin-bottom: 15px;">
+            സംഭാഷണം പൂർത്തിയാക്കാൻ യോജിച്ച വാചകങ്ങൾ പിടിച്ച് ശരിയായ ബലൂണിൽ ഇടുക:
+        </p>
+
+        <div class="act4-phrase-bank" id="act4PhraseBank">
+            <div class="act4-drag-item" draggable="true" id="act4_p1" data-phrase="شُكْرًا">شُكْرًا</div>
+            <div class="act4-drag-item" draggable="true" id="act4_p2" data-phrase="إِلَى الْمَدْرَسَةِ">إِلَى الْمَدْرَسَةِ</div>
+            <div class="act4-drag-item" draggable="true" id="act4_p3" data-phrase="زَيْنُ، الْحَمْدُ لِلَّهِ">زَيْنُ، الْحَمْدُ لِلَّهِ</div>
+            <div class="act4-drag-item" draggable="true" id="act4_p4" data-phrase="صَباحُ الخَيْرِ">صَباحُ الخَيْرِ</div>
+            <div class="act4-drag-item" draggable="true" id="act4_p5" data-phrase="عَفْوًا">عَفْوًا</div>
+            <div class="act4-drag-item" draggable="true" id="act4_p6" data-phrase="إِلَى أَيْنَ؟">إِلَى أَيْنَ؟</div>
+            <div class="act4-drag-item" draggable="true" id="act4_p7" data-phrase="كَيْفَ الْحَالُ؟">كَيْفَ الْحَالُ؟</div>
+            <div class="act4-drag-item" draggable="true" id="act4_p8" data-phrase="صَباحُ النُّورِ">صَباحُ النُّورِ</div>
+        </div>
+
+        <div class="act4-dialogue-area">
+            <div class="act4-bubble-row person-a">
+                <div class="act4-avatar">👦</div>
+                <div class="act4-bubble">
+                    <div class="act4-drop-target" data-correct="صَباحُ الخَيْرِ">വാചകം ഇവിടെ ഇടുക</div>
+                </div>
+            </div>
+
+            <div class="act4-bubble-row person-b">
+                <div class="act4-avatar">👦🏻</div>
+                <div class="act4-bubble">
+                    <div class="act4-drop-target" data-correct="صَباحُ النُّورِ">വാചകം ഇവിടെ ഇടുക</div>
+                </div>
+            </div>
+
+            <div class="act4-bubble-row person-a">
+                <div class="act4-avatar">👦</div>
+                <div class="act4-bubble">
+                    <div class="act4-drop-target" data-correct="كَيْفَ الْحَالُ؟">വാചകം ഇവിടെ ഇടുക</div>
+                </div>
+            </div>
+
+            <div class="act4-bubble-row person-b">
+                <div class="act4-avatar">👦🏻</div>
+                <div class="act4-bubble">
+                    <div class="act4-drop-target" data-correct="زَيْنُ، الْحَمْدُ لِلَّهِ">വാചകം ഇവിടെ ഇടുക</div>
+                </div>
+            </div>
+
+            <div class="act4-bubble-row person-a">
+                <div class="act4-avatar">👦</div>
+                <div class="act4-bubble">
+                    <div class="act4-drop-target" data-correct="إِلَى أَيْنَ؟">വാചകം ഇവിടെ ഇടുക</div>
+                </div>
+            </div>
+
+            <div class="act4-bubble-row person-b">
+                <div class="act4-avatar">👦🏻</div>
+                <div class="act4-bubble">
+                    <div class="act4-drop-target" data-correct="إِلَى الْمَدْرَسَةِ">വാചകം ഇവിടെ ഇടുക</div>
+                </div>
+            </div>
+
+            <div class="act4-bubble-row person-a">
+                <div class="act4-avatar">👦</div>
+                <div class="act4-bubble">
+                    <div class="act4-drop-target" data-correct="شُكْرًا">വാചകം ഇവിടെ ഇടുക</div>
+                </div>
+            </div>
+
+            <div class="act4-bubble-row person-b">
+                <div class="act4-avatar">👦🏻</div>
+                <div class="act4-bubble">
+                    <div class="act4-drop-target" data-correct="عَفْوًا">വാചകം ഇവിടെ ഇടുക</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ACTIVITY V ==================== -->
+    <div class="activity-block" id="act5">
+        <div class="activity-header">
+            <h3>പ്രവർത്തനം 5</h3>
+            <span class="score-badge">5 മാർക്ക്</span>
+        </div>
+
+        <!-- PART 1: Drag and Drop Sentences -->
+        <div class="act5-part" id="act5-part1">
+            <div class="act5-part-title-wrapper">
+                <h4 class="act5-part-title-ar">A. ചിത്രങ്ങൾക്ക് യോജിച്ച വാചകങ്ങൾ കണ്ടെത്തി എഴുതാം (Drag & Drop)</h4>
+                <div class="act5-part-title-ml">ചിത്രങ്ങൾക്ക് യോജിച്ച വാചകങ്ങൾ കണ്ടെത്തി താഴേക്ക് ഡ്രാഗ് ചെയ്യുക</div>
+            </div>
+
+            <!-- Image & Drop Zones Area -->
+            <div class="act5p1-cards-grid">
+                <!-- Card 1: Boy Washing Hands -->
+                <div class="act5p1-card">
+                    <div class="act5p1-img-box">👦🧼</div>
+                    <div class="act5p1-drop-target" data-correct="يَنْظِفُ الْوَلَدُ الْيَدَ">വാചകം ഇവിടെ ഇടുക</div>
+                </div>
+
+                <!-- Card 2: Bird drinking nectar -->
+                <div class="act5p1-card">
+                    <div class="act5p1-img-box">🐦🌸</div>
+                    <div class="act5p1-drop-target" data-correct="يَشْرَبُ الْعُصْفُورُ الرَّحِيقَ">വാചകം ഇവിടെ ഇടുക</div>
+                </div>
+
+                <!-- Card 3: Elephant near pond -->
+                <div class="act5p1-card">
+                    <div class="act5p1-img-box">🐘🌊</div>
+                    <div class="act5p1-drop-target" data-correct="يَقِفُ الْفِيلُ عِنْدَ الْبِرْكَةِ">വാചകം ഇവിടെ ഇടുക</div>
+                </div>
+
+                <!-- Card 4: Fish swimming -->
+                <div class="act5p1-card">
+                    <div class="act5p1-img-box">🐟🌊</div>
+                    <div class="act5p1-drop-target" data-correct="يَسْبَحُ السَّمَكُ فِي الْمَاءِ">വാചകം ഇവിടെ ഇടുക</div>
+                </div>
+            </div>
+
+            <!-- Draggable Phrase Bank (5 Options) -->
+            <div class="act5p1-phrase-bank" id="act5p1PhraseBank">
+                <div class="act5p1-drag-item" draggable="true" id="act5p1_1" data-phrase="يَنْظِفُ الْوَلَدُ الْيَدَ">يَنْظِفُ الْوَلَدُ الْيَدَ</div>
+                <div class="act5p1-drag-item" draggable="true" id="act5p1_2" data-phrase="يَشْرَبُ الْعُصْفُورُ الرَّحِيقَ">يَشْرَبُ الْعُصْفُورُ الرَّحِيقَ</div>
+                <div class="act5p1-drag-item" draggable="true" id="act5p1_3" data-phrase="يَقِفُ الْفِيلُ عِنْدَ الْبِرْكَةِ">يَقِفُ الْفِيلُ عِنْدَ الْبِرْكَةِ</div>
+                <div class="act5p1-drag-item" draggable="true" id="act5p1_4" data-phrase="يَسْبَحُ السَّمَكُ فِي الْمَاءِ">يَسْبَحُ السَّمَكُ فِي الْمَاءِ</div>
+                <div class="act5p1-drag-item" draggable="true" id="act5p1_5" data-phrase="يَأْكُلُ الْقِرْدُ الْمَوْزَ">يَأْكُلُ الْقِرْدُ الْمَوْزَ</div>
+            </div>
+        </div>
+
+        <!-- PART 2: Marking Tick in Correct Option -->
+        <div class="act5-part" id="act5-part2">
+            <div class="act5-part-title-wrapper">
+                <h4 class="act5-part-title-ar">B. വാചകം വായിച്ച് അനുയോജ്യമായ ചിത്രത്തിന് ശരി [✔] അടയാളപ്പെടുത്തുക</h4>
+                <div class="act5-part-title-ml">വാചകം വായിച്ച് യോജിച്ച ചിത്രത്തിന് ശരി അടയാളപ്പെടുത്തുക</div>
+            </div>
+
+            <!-- Question 1 -->
+            <div class="act5p2-question-row">
+                <div class="act5p2-q-title">١. يَأْكُلُ الْوَلَدُ مَوْزًا</div>
+                <div class="act5p2-options-container">
+                    <!-- Wrong Option: Boy drinking water -->
+                    <div class="act5p2-option-card" onclick="checkAct5P2(this, false, 1)">
+                        <div class="act5p2-img">👦🥤</div>
+                        <div class="act5p2-checkbox"></div>
+                    </div>
+                    <!-- Correct Option: Boy eating banana -->
+                    <div class="act5p2-option-card" onclick="checkAct5P2(this, true, 1)">
+                        <div class="act5p2-img">👦🍌</div>
+                        <div class="act5p2-checkbox"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="act5p2-question-row">
+                <div class="act5p2-q-title">٢. تَرْقُصُ الْبِنْتُ</div>
+                <div class="act5p2-options-container">
+                    <!-- Correct Option: Girl dancing -->
+                    <div class="act5p2-option-card" onclick="checkAct5P2(this, true, 2)">
+                        <div class="act5p2-img">👧💃</div>
+                        <div class="act5p2-checkbox"></div>
+                    </div>
+                    <!-- Wrong Option: Girl singing -->
+                    <div class="act5p2-option-card" onclick="checkAct5P2(this, false, 2)">
+                        <div class="act5p2-img">👧🎤</div>
+                        <div class="act5p2-checkbox"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Celebration Modal Shared -->
+    <div class="celebration-modal" id="celebrationModal">
+        <div class="celebration-card">
+            <h2>അഭിനന്ദനങ്ങൾ! 🥳🎉</h2>
+            <p id="celebrationTextAr">أَكْمَلْتَ الْعَمَلِيَّةَ بِنَجَاحٍ تامٍّ!</p>
+            <p id="celebrationTextMl" style="font-family: sans-serif; color: #27ae60;">അഭിനന്ദനങ്ങൾ! നിങ്ങൾ ഈ ഗെയിം ശരിയായി പൂർത്തിയാക്കി!</p>
+            <button class="celebration-btn" onclick="closeModal()">ശരി (തുടരുക)</button>
+        </div>
+    </div>
+
+    <div class="actions">
+        <button class="btn-submit" onclick="calculateScore()">ഉത്തരങ്ങൾ പരിശോധിക്കുക (Check Answers)</button>
+    </div>
+</div>
+
+<script>
+    // Activity 1 Colors & Drawing Logic
+    let selectedHexColor = '';
+    let selectedColorName = '';
+    let carriageColors = { carriage1: '', carriage2: '', carriage3: '' };
+
+    function selectColor(hex, name, element) {
+        selectedHexColor = hex;
+        selectedColorName = name;
+        document.querySelectorAll('.color-swatch').forEach(sw => sw.classList.remove('active'));
+        element.classList.add('active');
+    }
+
+    function colorCarriage(id, carriageNum) {
+        if (!selectedHexColor) {
+            alert('ദയവായി ആദ്യം ഒരു നിറം തിരഞ്ഞെടുക്കുക!');
+            return;
+        }
+        document.getElementById(id).setAttribute('fill', selectedHexColor);
+        carriageColors['carriage' + carriageNum] = selectedColorName;
+    }
+
+    let checkedItem = '';
+    function toggleCheck(id) {
+        document.getElementById('chk1').innerText = '';
+        document.getElementById('chk2').innerText = '';
+        document.getElementById(id).innerText = '☑';
+        checkedItem = id;
+    }
+
+    // Canvas Handwriting & Init
+    window.onload = function() {
+        const canvases = document.querySelectorAll('canvas.draw-pad');
+        canvases.forEach(canvas => {
+            const ctx = canvas.getContext('2d');
+            let drawing = false;
+
+            function startDraw(e) {
+                drawing = true;
+                ctx.beginPath();
+                ctx.moveTo(getX(e, canvas), getY(e, canvas));
+            }
+
+            function draw(e) {
+                if (!drawing) return;
+                ctx.lineWidth = 3;
+                ctx.lineCap = 'round';
+                ctx.strokeStyle = '#2c3e50';
+                ctx.lineTo(getX(e, canvas), getY(e, canvas));
+                ctx.stroke();
+            }
+
+            function stopDraw() { drawing = false; }
+
+            function getX(e, canvas) {
+                const rect = canvas.getBoundingClientRect();
+                return (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+            }
+
+            function getY(e, canvas) {
+                const rect = canvas.getBoundingClientRect();
+                return (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+            }
+
+            canvas.addEventListener('mousedown', startDraw);
+            canvas.addEventListener('mousemove', draw);
+            canvas.addEventListener('mouseup', stopDraw);
+
+            canvas.addEventListener('touchstart', startDraw);
+            canvas.addEventListener('touchmove', draw);
+            canvas.addEventListener('touchend', stopDraw);
+        });
+
+        // Activity 2 Drag setup
+        document.querySelectorAll('.act2-word-box').forEach(word => {
+            word.addEventListener('dragstart', function(e) {
+                e.dataTransfer.setData("text/plain", e.target.id);
+            });
+        });
+
+        const bank2 = document.getElementById('wordsBank2');
+        if (bank2) {
+            bank2.addEventListener('dragover', allowDropAct2);
+            bank2.addEventListener('drop', function(e) {
+                e.preventDefault();
+                const id = e.dataTransfer.getData("text/plain");
+                const draggedElement = document.getElementById(id);
+                if (draggedElement) this.appendChild(draggedElement);
+            });
+        }
+
+        // Activity 3 Drag setup
+        document.querySelectorAll('#act3-letter-bank .letter-btn').forEach(btn => {
+            btn.addEventListener('dragstart', function(e) {
+                e.dataTransfer.setData("text/plain", e.target.getAttribute('data-char'));
+            });
+        });
+
+        // Init Activity 4
+        initActivity4();
+
+        // Init Activity 5 Part 1
+        initActivity5Part1();
+    };
+
+    function allowDropAct2(e) {
+        e.preventDefault();
+        e.currentTarget.classList.add('hovered');
+    }
+
+    function dragLeaveAct2(e) {
+        e.currentTarget.classList.remove('hovered');
+    }
+
+    function dropAct2(e) {
+        e.preventDefault();
+        e.currentTarget.classList.remove('hovered');
+        const id = e.dataTransfer.getData("text/plain");
+        const draggedElement = document.getElementById(id);
+        
+        if (draggedElement) {
+            if (e.currentTarget.children.length > 0) {
+                document.getElementById('wordsBank2').appendChild(e.currentTarget.children[0]);
+            }
+            e.currentTarget.appendChild(draggedElement);
+        }
+    }
+
+    function dropAct3(e, expectedChar) {
+        e.preventDefault();
+        e.currentTarget.classList.remove('hovered');
+        const char = e.dataTransfer.getData("text/plain");
+        if (char) {
+            e.currentTarget.innerText = char;
+            e.currentTarget.classList.add('filled');
+            e.currentTarget.setAttribute('data-user-char', char);
+        }
+    }
+
+    function checkAct3Row1() {
+        const v1 = document.getElementById('act3_1_1').value;
+        const v2 = document.getElementById('act3_1_2').value;
+        const v3 = document.getElementById('act3_1_3').value;
+        const v4 = document.getElementById('act3_1_4').value;
+        const v5 = document.getElementById('act3_1_5').value;
+
+        if (v1 === 'فـَ' && v2 === 'ـرَ' && v3 === 'ا' && v4 === 'شـَ' && v5 === 'ة') {
+            document.getElementById('act3-res-1').style.display = 'inline';
+        } else {
+            document.getElementById('act3-res-1').style.display = 'none';
+        }
+    }
+
+    function checkAct3Row2() {
+        const v1 = document.getElementById('act3_2_1').value;
+        const v2 = document.getElementById('act3_2_2').value;
+        const v3 = document.getElementById('act3_2_3').value;
+        const v4 = document.getElementById('act3_2_4').value;
+
+        if (v1 === 'لـَ' && v2 === 'ـقـْ' && v3 === 'ـلـَ' && v4 === 'ـقْ') {
+            document.getElementById('act3-res-2').style.display = 'inline';
+        } else {
+            document.getElementById('act3-res-2').style.display = 'none';
+        }
+    }
+
+    function checkAct3Row3() {
+        const v1 = document.getElementById('act3_3_1').value;
+        const v2 = document.getElementById('act3_3_2').value;
+        const v3 = document.getElementById('act3_3_3').value;
+        const v4 = document.getElementById('act3_3_4').value;
+
+        if (v1 === 'ضـَ' && v2 === 'ـفـْ' && v3 === 'ـدَ' && v4 === 'ع') {
+            document.getElementById('act3-res-3').style.display = 'inline';
+        } else {
+            document.getElementById('act3-res-3').style.display = 'none';
+        }
+    }
+
+    /* ====================================================
+       ACTIVITY 4 LOGIC
+       ==================================================== */
+    let act4SelectedElement = null;
+    let act4CompletedCount = 0;
+
+    function initActivity4() {
+        const dragItems = document.querySelectorAll('.act4-drag-item');
+        const dropTargets = document.querySelectorAll('.act4-drop-target');
+
+        dragItems.forEach(item => {
+            item.addEventListener('dragstart', (e) => {
+                e.dataTransfer.setData("text/plain", item.getAttribute('data-phrase'));
+                e.dataTransfer.setData("element-id", item.id);
+            });
+
+            item.addEventListener('click', () => {
+                if (item.classList.contains('used')) return;
+                dragItems.forEach(i => i.classList.remove('selected'));
+                if (act4SelectedElement === item) {
+                    act4SelectedElement = null;
+                } else {
+                    act4SelectedElement = item;
+                    item.classList.add('selected');
+                }
+            });
+        });
+
+        dropTargets.forEach(target => {
+            target.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                if (!target.classList.contains('locked')) {
+                    target.classList.add('hovered');
+                }
+            });
+
+            target.addEventListener('dragleave', () => {
+                target.classList.remove('hovered');
+            });
+
+            target.addEventListener('drop', (e) => {
+                e.preventDefault();
+                target.classList.remove('hovered');
+                if (target.classList.contains('locked')) return;
+
+                const phrase = e.dataTransfer.getData("text/plain");
+                const elemId = e.dataTransfer.getData("element-id");
+                const itemElem = document.getElementById(elemId);
+
+                processAct4Drop(target, phrase, itemElem);
+            });
+
+            target.addEventListener('click', () => {
+                if (target.classList.contains('locked')) return;
+                if (act4SelectedElement) {
+                    const phrase = act4SelectedElement.getAttribute('data-phrase');
+                    processAct4Drop(target, phrase, act4SelectedElement);
+                }
+            });
+        });
+    }
+
+    function processAct4Drop(target, phrase, itemElem) {
+        const correctPhrase = target.getAttribute('data-correct');
+
+        if (phrase === correctPhrase) {
+            target.innerText = phrase;
+            target.classList.add('locked');
+            
+            if (itemElem) {
+                itemElem.classList.add('used');
+                itemElem.classList.remove('selected');
+            }
+            act4SelectedElement = null;
+            act4CompletedCount++;
+
+            if (act4CompletedCount === 8) {
+                showModal("أَكْمَلْتَ الْحِوَارَ بِنَجَاحٍ تامٍّ!", "അഭിനന്ദനങ്ങൾ! നിങ്ങൾ സംഭാഷണം പൂർണ്ണമായും ശരിയായി പൂർത്തിയാക്കി!");
+            }
+        } else {
+            target.classList.add('wrong-flash');
+            setTimeout(() => {
+                target.classList.remove('wrong-flash');
+            }, 500);
+        }
+    }
+
+    /* ====================================================
+       ACTIVITY 5 PART 1 LOGIC
+       ==================================================== */
+    let act5P1SelectedElement = null;
+    let act5P1CompletedCount = 0;
+
+    function initActivity5Part1() {
+        const dragItems = document.querySelectorAll('.act5p1-drag-item');
+        const dropTargets = document.querySelectorAll('.act5p1-drop-target');
+
+        dragItems.forEach(item => {
+            item.addEventListener('dragstart', (e) => {
+                e.dataTransfer.setData("text/plain", item.getAttribute('data-phrase'));
+                e.dataTransfer.setData("element-id", item.id);
+            });
+
+            item.addEventListener('click', () => {
+                if (item.classList.contains('used')) return;
+                dragItems.forEach(i => i.classList.remove('selected'));
+                if (act5P1SelectedElement === item) {
+                    act5P1SelectedElement = null;
+                } else {
+                    act5P1SelectedElement = item;
+                    item.classList.add('selected');
+                }
+            });
+        });
+
+        dropTargets.forEach(target => {
+            target.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                if (!target.classList.contains('locked')) {
+                    target.classList.add('hovered');
+                }
+            });
+
+            target.addEventListener('dragleave', () => {
+                target.classList.remove('hovered');
+            });
+
+            target.addEventListener('drop', (e) => {
+                e.preventDefault();
+                target.classList.remove('hovered');
+                if (target.classList.contains('locked')) return;
+
+                const phrase = e.dataTransfer.getData("text/plain");
+                const elemId = e.dataTransfer.getData("element-id");
+                const itemElem = document.getElementById(elemId);
+
+                processAct5P1Drop(target, phrase, itemElem);
+            });
+
+            target.addEventListener('click', () => {
+                if (target.classList.contains('locked')) return;
+                if (act5P1SelectedElement) {
+                    const phrase = act5P1SelectedElement.getAttribute('data-phrase');
+                    processAct5P1Drop(target, phrase, act5P1SelectedElement);
+                }
+            });
+        });
+    }
+
+    function processAct5P1Drop(target, phrase, itemElem) {
+        const correctPhrase = target.getAttribute('data-correct');
+
+        if (phrase === correctPhrase) {
+            target.innerText = phrase;
+            target.classList.add('locked');
+            
+            if (itemElem) {
+                itemElem.classList.add('used');
+                itemElem.classList.remove('selected');
+            }
+            act5P1SelectedElement = null;
+            act5P1CompletedCount++;
+
+            if (act5P1CompletedCount === 4) {
+                showModal("أَحْسَنْتَ! أَكْمَلْتَ التَّمْرِينَ 1 بِنَجَاحٍ!", "അഭിനന്ദനങ്ങൾ! പാർട്ട് 1 ഗെയിം പൂർണ്ണമായും ശരിയായി പൂർത്തിയാക്കി!");
+            }
+        } else {
+            target.classList.add('wrong-flash');
+            setTimeout(() => {
+                target.classList.remove('wrong-flash');
+            }, 500);
+        }
+    }
+
+    /* ====================================================
+       ACTIVITY 5 PART 2 LOGIC
+       ==================================================== */
+    let act5P2State = { q1: false, q2: false };
+
+    function checkAct5P2(cardElem, isCorrect, qNum) {
+        const parentRow = cardElem.closest('.act5p2-question-row');
+        const cards = parentRow.querySelectorAll('.act5p2-option-card');
+
+        cards.forEach(c => {
+            c.classList.remove('correct-selected', 'wrong-selected');
+            c.querySelector('.act5p2-checkbox').innerText = '';
+        });
+
+        if (isCorrect) {
+            cardElem.classList.add('correct-selected');
+            cardElem.querySelector('.act5p2-checkbox').innerText = '✔';
+            act5P2State['q' + qNum] = true;
+        } else {
+            cardElem.classList.add('wrong-selected');
+            cardElem.querySelector('.act5p2-checkbox').innerText = '❌';
+            act5P2State['q' + qNum] = false;
+        }
+
+        if (act5P2State.q1 && act5P2State.q2) {
+            setTimeout(() => {
+                showModal("أَحْسَنْتَ كَثِيرًا! الإِجَابَاتُ صَحِيحَةٌ!", "മികച്ച വിജയം! രണ്ട് ചോദ്യങ്ങൾക്കും ശരിയായ ഉത്തരം നൽകി!");
+            }, 300);
+        }
+    }
+
+    function showModal(arText, mlText) {
+        document.getElementById('celebrationTextAr').innerText = arText;
+        document.getElementById('celebrationTextMl').innerText = mlText;
+        document.getElementById('celebrationModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('celebrationModal').style.display = 'none';
+    }
+
+    clearCanvas = function(id) {
+        const canvas = document.getElementById(id);
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+    };
+
+    // Auto-Scoring Engine
+    function calculateScore() {
+        let total = 0;
+
+        // Act 1
+        if (carriageColors.carriage1 === 'green') total += 1.25;
+        if (carriageColors.carriage2 === 'red') total += 1.25;
+        if (carriageColors.carriage3 === 'blue') total += 1.25;
+        if (checkedItem === 'chk1') total += 1.25;
+
+        // Act 2
+        let act2Score = 0;
+        const act2Rows = document.querySelectorAll('#act2 tbody tr');
+        act2Rows.forEach(row => {
+            const correctWord = row.getAttribute('data-correct-word');
+            const correctDemo = row.getAttribute('data-correct-demo');
+            const correctNoun = row.getAttribute('data-correct-noun');
+
+            const dropZone = row.querySelector('.act2-drop-zone');
+            const droppedElem = dropZone.querySelector('.act2-word-box');
+            const droppedWord = droppedElem ? droppedElem.getAttribute('data-word') : '';
+
+            const selectedDemo = row.querySelector('.act2-demo-select').value;
+            const selectedNoun = row.querySelector('.act2-noun-select').value;
+
+            if (droppedWord === correctWord && selectedDemo === correctDemo && selectedNoun === correctNoun) {
+                act2Score += (5 / 7);
+            }
+        });
+        total += act2Score;
+
+        // Act 3
+        let act3DragScore = 0;
+        const r1_boxes = document.querySelectorAll('#act3-row-1 .act3-drop-box');
+        if (r1_boxes[0].innerText.trim() === 'ف' && r1_boxes[2].innerText.trim() === 'ا' && r1_boxes[3].innerText.trim() === 'ش' && r1_boxes[4].innerText.trim() === 'ة') act3DragScore += 1;
+        const r2_boxes = document.querySelectorAll('#act3-row-2 .act3-drop-box');
+        if (r2_boxes[0].innerText.trim() === 'ل' && r2_boxes[1].innerText.trim() === 'ق' && r2_boxes[3].innerText.trim() === 'ق') act3DragScore += 1;
+        const r3_boxes = document.querySelectorAll('#act3-row-3 .act3-drop-box');
+        if (r3_boxes[0].innerText.trim() === 'ض' && r3_boxes[1].innerText.trim() === 'ف' && r3_boxes[2].innerText.trim() === 'د') act3DragScore += 1;
+
+        let act3WordScore = 0;
+        const res1Vis = document.getElementById('act3-res-1').style.display === 'inline';
+        const res2Vis = document.getElementById('act3-res-2').style.display === 'inline';
+        const res3Vis = document.getElementById('act3-res-3').style.display === 'inline';
+
+        let correctWordsCount = (res1Vis ? 1 : 0) + (res2Vis ? 1 : 0) + (res3Vis ? 1 : 0);
+        if (correctWordsCount === 3) act3WordScore = 2;
+        else if (correctWordsCount === 2) act3WordScore = 1.33;
+        else if (correctWordsCount === 1) act3WordScore = 0.67;
+
+        total += (act3DragScore + act3WordScore);
+
+        // Act 4 Scoring
+        total += (act4CompletedCount * 0.625);
+
+        // Act 5 Part 1 Scoring
+        total += (act5P1CompletedCount * 0.75);
+
+        // Act 5 Part 2 Scoring
+        if (act5P2State.q1) total += 1;
+        if (act5P2State.q2) total += 1;
+
+        const finalScore = Math.round(total);
+        document.getElementById('total-score').innerText = finalScore;
+        alert('നിങ്ങളുടെ ആകെ മാർക്ക്: ' + finalScore + ' / 25');
+    }
+</script>
+
+</body>
+</html>
